@@ -1,0 +1,36 @@
+# DeviceFarmer STF Windows Docker Desktop 编排配置
+# 通过 host.docker.internal:5037 直连宿主机 ADB（支持 USB 与 WiFi 无线调试设备）
+
+services:
+  rethinkdb:
+    image: rethinkdb:2.4
+    container_name: stf-rethinkdb
+    restart: unless-stopped
+    volumes:
+      - stf_rethinkdb:/data
+    ports:
+      - "8080:8080"
+      - "28015:28015"
+
+  stf:
+    image: devicefarmer/stf:latest
+    container_name: stf-server
+    restart: unless-stopped
+    depends_on:
+      - rethinkdb
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      RETHINKDB_PORT_28015_TCP: tcp://rethinkdb:28015
+    command: >
+      stf local
+      --public-ip localhost
+      --adb-host host.docker.internal
+      --adb-port 5037
+      --allow-remote
+    ports:
+      - "7100:7100"
+      - "7400-7410:7400-7410"
+
+volumes:
+  stf_rethinkdb:

@@ -1,0 +1,57 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: tiktok-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tiktok-postgres
+    environment:
+      POSTGRES_DB: tiktok_control
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: tiktok-backend
+    environment:
+      DATABASE_URL: sqlite:///./tiktok_control.db
+      REDIS_URL: redis://redis:6379/0
+      STF_BASE_URL: http://host.docker.internal:7100
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    container_name: tiktok-worker
+    command: ["python", "-m", "app.workers.runner"]
+    environment:
+      DATABASE_URL: sqlite:///./tiktok_control.db
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+      - backend
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: tiktok-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pg_data:
