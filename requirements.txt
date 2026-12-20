@@ -1,0 +1,2 @@
+# 根目录快捷依赖入口：pip install -r requirements.txt
+-r backend/requirements.txt

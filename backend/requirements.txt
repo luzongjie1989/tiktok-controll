@@ -1,17 +1,38 @@
+# ==============================================================================
+# TikTok 跨境电商群控平台 - Python 后端依赖清单
+# 安装命令: pip install -r backend/requirements.txt
+# ==============================================================================
+
+# --- Web 框架与 API 服务 ---
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 pydantic>=2.9.0
 pydantic-settings>=2.6.0
-sqlalchemy>=2.0.35
-redis>=5.2.0
-httpx>=0.27.2
-websockets>=13.1
+python-dotenv>=1.0.1
 python-multipart>=0.0.12
+websockets>=13.1
+httpx>=0.27.2
 
-# 安卓设备管理与控件级自动化（DeviceFarmer STF + uiautomator2 核心底座）
+# --- 数据库 ORM 与 Redis 任务调度 ---
+SQLAlchemy>=2.0.35
+redis>=5.2.0
+
+# --- 安卓设备通信与控件级自动化（uiautomator2 + ADB 底座）---
 uiautomator2>=3.2.0
 adbutils>=2.11.0
 Pillow>=10.0.0
+lxml>=5.0.0
+requests>=2.31.0
+PyYAML>=6.0.0
 
-# 可选：PostgreSQL 驱动（生产环境启用）
-# psycopg[binary]>=3.2.0
+# --- 可选扩展（按需取消注释）---
+# psycopg[binary]>=3.2.0       # PostgreSQL 生产数据库驱动
+# opencv-python-headless>=4.10 # 图像识别扩展
+# paddleocr>=2.9.0             # OCR 文字识别扩展
+
+# ==============================================================================
+# 配套非 Python 第三方开源框架说明（均已集成至 docker-compose / infra / frontend）
+# - DeviceFarmer STF : https://github.com/DeviceFarmer/stf (docker: devicefarmer/stf:latest + rethinkdb:2.4)
+# - scrcpy           : https://github.com/Genymobile/scrcpy
+# - Frontend         : Vue 3 + Element Plus + Vite + Vue Router + Axios (见 frontend/package.json)
+# ==============================================================================
