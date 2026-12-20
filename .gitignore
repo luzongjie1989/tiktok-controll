@@ -28,8 +28,11 @@ screen_*.png
 .DS_Store
 Thumbs.db
 
-# Cloned third-party open-source repos
+# Cloned third-party open-source repos & downloaded APKs
 vendor/
+apks/
 
 # Browser-saved webpage asset cache
-跨境电商群控方案_files/
+*_files/
+
+
