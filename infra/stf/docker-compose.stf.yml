@@ -30,6 +30,7 @@ services:
       --allow-remote
     ports:
       - "7100:7100"
+      - "7110:7110"
       - "7400-7410:7400-7410"
 
 volumes:

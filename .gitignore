@@ -12,9 +12,15 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Env & Secrets
+# Env & Secrets & Personal Proxy Configs
 .env
 .env.local
+infra/clash/*.yaml
+infra/clash/*.yml
+
+# Runtime Logs & Debug Screenshots
+*.log
+screen_*.png
 
 # IDE & OS
 .vscode/
@@ -25,3 +31,5 @@ Thumbs.db
 # Cloned third-party open-source repos
 vendor/
 
+# Browser-saved webpage asset cache
+跨境电商群控方案_files/
